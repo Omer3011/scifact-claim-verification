@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+*.zip
+
+# large caches (embeddings, fine-tuned checkpoints) are rebuilt by the pipeline
+code/cache/
+
+# personal notes and third-party documents
+*.docx
+*.pdf
+results_template.json

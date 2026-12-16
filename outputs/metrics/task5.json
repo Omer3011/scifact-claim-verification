@@ -1,0 +1,66 @@
+{
+  "retriever": "t4_hard",
+  "retriever_val_ndcg10": {
+    "bm25": 0.8378,
+    "dense_general": 0.8155,
+    "dense_scientific": 0.8307,
+    "hybrid": 0.8741,
+    "rerank": 0.8676,
+    "t4_random": 0.8395,
+    "t4_hard": 0.8845
+  },
+  "n_docs_examined": 5,
+  "nli_model": "cross-encoder/nli-deberta-v3-small",
+  "chosen_variant": "fine-tuned",
+  "variants": {
+    "zero-shot": {
+      "tau_support": 0.8,
+      "tau_contradict": 0.99,
+      "max_docs": 1,
+      "val_precision": 0.2857,
+      "val_recall": 0.2742,
+      "val_f1": 0.2798,
+      "val_f1_5fold_cv": 0.2798,
+      "latency_ms_per_claim": 8046.2
+    },
+    "fine-tuned": {
+      "tau_support": 0.9,
+      "tau_contradict": 0.95,
+      "max_docs": 1,
+      "val_precision": 0.6075,
+      "val_recall": 0.5242,
+      "val_f1": 0.5628,
+      "val_f1_5fold_cv": 0.5022,
+      "latency_ms_per_claim": 8498.0,
+      "training": {
+        "n_pairs": 3693,
+        "label_counts": {
+          "neutral": 2465,
+          "contradiction": 428,
+          "entailment": 800
+        },
+        "epoch_loss": [
+          0.6136,
+          0.3006
+        ],
+        "train_time_sec": 3038.3,
+        "epochs": 2,
+        "lr": 2e-05
+      }
+    }
+  },
+  "errors": {
+    "total": 63,
+    "of": 162,
+    "nei_claims_with_false_positive": 16,
+    "by_category": {
+      "numerical": 20,
+      "entity_mismatch": 12,
+      "other": 9,
+      "needs_multiple_docs": 8,
+      "retrieval_miss": 8,
+      "negation": 6
+    }
+  },
+  "eval_labels_emitted": 186
+}

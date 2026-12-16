@@ -1,0 +1,55 @@
+{
+  "seed": 42,
+  "gpu_used": "None (CPU only)",
+  "task1": {
+    "bm25_settings": "Okapi BM25 (vectorised, Lucene IDF), k1=0.9, b=0.45, regex word tokens, stopwords kept",
+    "val_ndcg10": 0.8378
+  },
+  "task2": {
+    "general_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "scientific_model": "pritamdeka/S-PubMedBert-MS-MARCO",
+    "val_ndcg10_general": 0.8155,
+    "val_ndcg10_scientific": 0.8307,
+    "index_time_sec": {
+      "general": 240.2,
+      "scientific": 1462.5
+    },
+    "query_latency_ms": {
+      "general": 40.94,
+      "scientific": 606.51
+    },
+    "memory_mb": {
+      "general": 94.2,
+      "scientific": 432.8
+    }
+  },
+  "task3": {
+    "hybrid_method": "Linear interpolation of minmax-normalised scores (alpha=0.3 BM25, 0.7 dense), BM25 + pritamdeka/S-PubMedBert-MS-MARCO, full-corpus scores",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "rerank_top_k": 5,
+    "val_ndcg10_hybrid": 0.8741,
+    "val_ndcg10_rerank": 0.8676,
+    "rerank_query_latency_ms": 809.1
+  },
+  "task4": {
+    "base_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "val_ndcg10_random_negatives": 0.8395,
+    "val_ndcg10_hard_negatives": 0.8845
+  },
+  "task5": {
+    "retriever_used": "t4_hard (highest validation nDCG@10 = 0.8845; top-5 abstracts verified)",
+    "nli_model": "cross-encoder/nli-deberta-v3-small",
+    "zero_shot_or_finetuned": "fine-tuned",
+    "val_f1": 0.5628
+  },
+  "report_q1": {
+    "bm25_wins": [
+      1156,
+      673
+    ],
+    "general_wins": [
+      1311,
+      55
+    ]
+  }
+}
